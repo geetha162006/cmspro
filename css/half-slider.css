@@ -1,0 +1,147 @@
+/*
+ * Complete redesign of dashboard CSS to emulate Tailwind CSS style
+ * Implemented in custom CSS without Tailwind dependency
+ */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar-inverse {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 2rem;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.navbar-inverse .navbar-brand {
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.navbar-inverse .navbar-nav {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > li > a:focus {
+    color: #3b82f6; /* Tailwind blue-500 */
+}
+
+/* Remove carousel */
+.carousel,
+.carousel-inner,
+.item,
+.active,
+.fill {
+    display: none !important;
+}
+
+/* Main content container */
+.container {
+    flex: 1 0 auto;
+    max-width: 720px;
+    margin: 4rem auto 2rem;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #0f172a;
+}
+
+/* Subheading or lead paragraph */
+.lead {
+    font-size: 1.125rem;
+    color: #64748b; /* Tailwind slate-500 */
+    margin-bottom: 2rem;
+}
+
+/* Button styled like Tailwind */
+.btn-explore {
+    background-color: #3b82f6; /* blue-500 */
+    color: white;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 15px -3px rgba(59,130,246,0.4), 0 4px 6px -2px rgba(59,130,246,0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-explore:hover,
+.btn-explore:focus {
+    background-color: #2563eb; /* blue-600 */
+    box-shadow: 0 20px 25px -5px rgba(37,99,235,0.4), 0 10px 10px -5px rgba(37,99,235,0.3);
+    outline: none;
+}
+
+/* Footer */
+footer {
+    flex-shrink: 0;
+    padding: 2rem 1rem;
+    background-color: #f1f5f9; /* Tailwind slate-100 */
+    text-align: center;
+    font-size: 1rem;
+    color: #64748b; /* slate-500 */
+    box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.7);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .btn-explore {
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+    }
+
+    .navbar-inverse {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navbar-inverse .navbar-nav {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
